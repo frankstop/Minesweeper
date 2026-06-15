@@ -1,6 +1,10 @@
 # Minesweeper
 
-Static GitHub Pages Minesweeper game.
+AI Generated GitHub Pages Minesweeper game.
+
+# Message From Author
+
+I got bored so wanted this made. 
 
 ## Features
 
