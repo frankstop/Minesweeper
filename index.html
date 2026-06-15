@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minesweeper</title>
+    <meta name="description" content="Play a cozy browser Minesweeper game on GitHub Pages." />
+    <meta name="theme-color" content="#7d954f" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+    <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar" aria-label="Game controls">
+        <div class="brand">
+          <img src="./assets/app-icon.png" width="96" height="96" alt="" />
+          <div>
+            <h1>Minesweeper</h1>
+            <p class="tagline">A calm garden puzzle for quick play.</p>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Difficulty">
+          <button class="pill" type="button" data-level="easy">Easy</button>
+          <button class="pill" type="button" data-level="medium">Medium</button>
+          <button class="pill" type="button" data-level="hard">Hard</button>
+          <button class="icon-button" type="button" data-new>↻ New</button>
+        </div>
+
+        <div class="stats" aria-label="Game stats">
+          <div class="stat">
+            <span aria-hidden="true">⚑</span>
+            <span class="stat-label">Mines</span>
+            <strong data-mines>00</strong>
+          </div>
+          <div class="stat">
+            <span aria-hidden="true">◷</span>
+            <span class="stat-label">Time</span>
+            <strong data-time>00:00</strong>
+          </div>
+        </div>
+
+        <div class="toggles">
+          <button class="mode-button" type="button" aria-pressed="false" data-flag-mode>⚑ Flag mode</button>
+          <button class="mode-button" type="button" aria-pressed="false" data-sound>Sound off</button>
+        </div>
+      </header>
+
+      <section class="layout">
+        <aside class="card" aria-labelledby="how-to-play">
+          <h2 id="how-to-play">How to play</h2>
+          <dl class="steps">
+            <div>
+              <dt>1</dt>
+              <dd>Reveal safe tiles. Numbers show nearby mines.</dd>
+            </div>
+            <div>
+              <dt>⚑</dt>
+              <dd>Right-click, press F, or turn on Flag mode to mark hidden mines.</dd>
+            </div>
+            <div>
+              <dt>●</dt>
+              <dd>A mine ends the game. Clear every safe tile to win.</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section class="board-shell" aria-label="Minesweeper board area">
+          <div class="board-scroll">
+            <div class="board" role="grid" data-board></div>
+          </div>
+        </section>
+
+        <aside class="card status-card" aria-label="Game status">
+          <div class="message" data-message data-state="ready">Pick a tile to begin.</div>
+          <p>Best time: <strong data-best>none yet</strong></p>
+          <dl class="legend" aria-label="Tile legend">
+            <div>
+              <dt>□</dt>
+              <dd>Hidden</dd>
+            </div>
+            <div>
+              <dt>1</dt>
+              <dd>Revealed number</dd>
+            </div>
+            <div>
+              <dt>⚑</dt>
+              <dd>Flag</dd>
+            </div>
+            <div>
+              <dt>●</dt>
+              <dd>Mine</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

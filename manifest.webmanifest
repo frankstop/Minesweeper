@@ -1,0 +1,17 @@
+{
+  "name": "Minesweeper",
+  "short_name": "Minesweeper",
+  "description": "A cozy browser Minesweeper game.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff2d6",
+  "theme_color": "#7d954f",
+  "icons": [
+    {
+      "src": "./assets/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
