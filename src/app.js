@@ -39,6 +39,7 @@ function startNewGame(nextLevel = level) {
   renderBoard();
   updateStats();
   announce("New game ready.");
+  if (window.embedAnalytics) window.embedAnalytics.startRun("Minesweeper");
 }
 
 function renderBoard() {
@@ -130,11 +131,13 @@ function doReveal(index) {
 
   if (result.lost) {
     stopTimer();
+    if (window.embedAnalytics) window.embedAnalytics.endRun("lose");
     messageEl.dataset.state = "lost";
     messageEl.textContent = "Game over. Mine found.";
     announce("Game over. Mine found.");
   } else if (result.won) {
     stopTimer();
+    if (window.embedAnalytics) window.embedAnalytics.endRun("win");
     saveBestTime();
     messageEl.dataset.state = "won";
     messageEl.textContent = "You win. Every safe tile is clear.";
